@@ -1,0 +1,1229 @@
+{
+  "datasets": [
+    {
+      "name": "2fa863bf",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        ""
+      ]
+    },
+    {
+      "name": "2dc4f8ce",
+      "displayName": "ad_campaign_daily_performance",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.streambharat_gold.ad_campaign_daily_performance",
+        "dimensions": [
+          {
+            "expr": "campaign_id"
+          },
+          {
+            "expr": "d",
+            "displayName": "Date"
+          }
+        ],
+        "measures": [
+          {
+            "name": "impressions",
+            "expr": "SUM(`total_impressions`)",
+            "displayName": "Impressions"
+          },
+          {
+            "name": "completions",
+            "expr": "SUM(`total_completions`)",
+            "displayName": "Completions"
+          },
+          {
+            "name": "revenue_inr",
+            "expr": "SUM(`total_revenue_inr`)",
+            "displayName": "Revenue (INR)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "completion_rate",
+            "expr": "SUM(`total_completions`) * 1.0 / NULLIF(SUM(`total_impressions`), 0)",
+            "displayName": "Completion Rate",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "campaign_pacing",
+      "displayName": "ad_campaign_pacing_summary",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.streambharat_gold.ad_campaign_pacing_summary",
+        "dimensions": [
+          {
+            "expr": "campaign_id"
+          },
+          {
+            "expr": "advertiser"
+          },
+          {
+            "expr": "start_date"
+          },
+          {
+            "expr": "end_date"
+          }
+        ],
+        "measures": [
+          {
+            "name": "total_budget",
+            "expr": "SUM(`budget_inr`)",
+            "displayName": "Budget (INR)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "total_spent",
+            "expr": "SUM(`spent`)",
+            "displayName": "Spent (INR)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "spend_pct_of_budget",
+            "expr": "SUM(`spent`) * 1.0 / NULLIF(SUM(`budget_inr`), 0)",
+            "displayName": "Spend % of Budget",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "delivered_impressions",
+            "expr": "SUM(`delivered_impressions`)",
+            "displayName": "Delivered Impressions"
+          },
+          {
+            "name": "delivered_completions",
+            "expr": "SUM(`delivered_completions`)",
+            "displayName": "Delivered Completions"
+          },
+          {
+            "name": "delivered_revenue",
+            "expr": "SUM(`delivered_revenue_inr`)",
+            "displayName": "Delivered Revenue (INR)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          },
+          {
+            "name": "completion_rate",
+            "expr": "SUM(`delivered_completions`) * 1.0 / NULLIF(SUM(`delivered_impressions`), 0)",
+            "displayName": "Completion Rate",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "genre_violations",
+      "displayName": "ad_genre_violations_by_campaign",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.streambharat_gold.ad_genre_violations_by_campaign",
+        "dimensions": [
+          {
+            "expr": "campaign_id"
+          }
+        ],
+        "measures": [
+          {
+            "name": "violations",
+            "expr": "SUM(`violation_count`)",
+            "displayName": "Genre Violations"
+          },
+          {
+            "name": "genres_violated",
+            "expr": "SUM(`distinct_genres_violated`)",
+            "displayName": "Genres Violated"
+          },
+          {
+            "name": "completed_impressions",
+            "expr": "SUM(`completed_impressions`)",
+            "displayName": "Completed Impressions"
+          },
+          {
+            "name": "avg_cpm",
+            "expr": "AVG(`avg_cpm_inr`)",
+            "displayName": "Avg CPM (INR)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR"
+            }
+          },
+          {
+            "name": "revenue_at_risk",
+            "expr": "SUM(`revenue_at_risk_inr`)",
+            "displayName": "Revenue at Risk (INR)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "cap_violations",
+      "displayName": "ad_cap_violations_by_campaign",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.streambharat_gold.ad_cap_violations_by_campaign",
+        "dimensions": [
+          {
+            "expr": "campaign_id"
+          }
+        ],
+        "measures": [
+          {
+            "name": "violations",
+            "expr": "SUM(`violation_count`)",
+            "displayName": "Cap Violations"
+          },
+          {
+            "name": "users_capped",
+            "expr": "SUM(`distinct_users_capped`)",
+            "displayName": "Users Capped"
+          },
+          {
+            "name": "violation_days",
+            "expr": "SUM(`days_with_violations`)",
+            "displayName": "Days with Violations"
+          },
+          {
+            "name": "avg_frequency_cap",
+            "expr": "AVG(`avg_daily_frequency_cap`)",
+            "displayName": "Avg Daily Frequency Cap"
+          },
+          {
+            "name": "revenue_at_risk",
+            "expr": "SUM(`revenue_at_risk_inr`)",
+            "displayName": "Revenue at Risk (INR)",
+            "format": {
+              "type": "currency",
+              "currencyCode": "INR",
+              "abbreviation": "compact"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "7446bfe6",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "kpi_total_revenue",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2dc4f8ce",
+                  "fields": [
+                    {
+                      "name": "measure(revenue_inr)",
+                      "expression": "MEASURE(`revenue_inr`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Revenue"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(revenue_inr)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_impressions",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2dc4f8ce",
+                  "fields": [
+                    {
+                      "name": "measure(impressions)",
+                      "expression": "MEASURE(`impressions`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Impressions"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(impressions)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 0,
+            "width": 2,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_completions",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2dc4f8ce",
+                  "fields": [
+                    {
+                      "name": "measure(completions)",
+                      "expression": "MEASURE(`completions`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Completions"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(completions)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 2,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_completion_rate",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2dc4f8ce",
+                  "fields": [
+                    {
+                      "name": "measure(completion_rate)",
+                      "expression": "MEASURE(`completion_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Completion Rate"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(completion_rate)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 2,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_cap_risk",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "cap_violations",
+                  "fields": [
+                    {
+                      "name": "measure(revenue_at_risk)",
+                      "expression": "MEASURE(`revenue_at_risk`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Cap Violation Revenue at Risk"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(revenue_at_risk)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 2,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_genre_risk",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "genre_violations",
+                  "fields": [
+                    {
+                      "name": "measure(revenue_at_risk)",
+                      "expression": "MEASURE(`revenue_at_risk`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Genre Violation Revenue at Risk"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(revenue_at_risk)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 10,
+            "y": 0,
+            "width": 2,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "line_daily_revenue",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2dc4f8ce",
+                  "fields": [
+                    {
+                      "name": "daily(d)",
+                      "expression": "DATE_TRUNC(\"DAY\", `d`)"
+                    },
+                    {
+                      "name": "measure(revenue_inr)",
+                      "expression": "MEASURE(`revenue_inr`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Daily Revenue Trend"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(d)",
+                  "displayName": "Date",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(revenue_inr)",
+                  "displayName": "revenue_inr",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 8,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_revenue_by_campaign",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2dc4f8ce",
+                  "fields": [
+                    {
+                      "name": "campaign_id",
+                      "expression": "`campaign_id`"
+                    },
+                    {
+                      "name": "measure(revenue_inr)",
+                      "expression": "MEASURE(`revenue_inr`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Revenue by Campaign"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(revenue_inr)",
+                  "displayName": "revenue_inr",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 4,
+            "width": 4,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_impressions_by_campaign",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2dc4f8ce",
+                  "fields": [
+                    {
+                      "name": "campaign_id",
+                      "expression": "`campaign_id`"
+                    },
+                    {
+                      "name": "measure(impressions)",
+                      "expression": "MEASURE(`impressions`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Impressions by Campaign"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(impressions)",
+                  "displayName": "impressions",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 4,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_completions_by_campaign",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2dc4f8ce",
+                  "fields": [
+                    {
+                      "name": "campaign_id",
+                      "expression": "`campaign_id`"
+                    },
+                    {
+                      "name": "measure(completions)",
+                      "expression": "MEASURE(`completions`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Completions by Campaign"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(completions)",
+                  "displayName": "completions",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 12,
+            "width": 4,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_completion_rate_by_campaign",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2dc4f8ce",
+                  "fields": [
+                    {
+                      "name": "campaign_id",
+                      "expression": "`campaign_id`"
+                    },
+                    {
+                      "name": "measure(completion_rate)",
+                      "expression": "MEASURE(`completion_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Completion Rate by Campaign"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(completion_rate)",
+                  "displayName": "completion_rate",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 12,
+            "width": 4,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_budget_utilization",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "campaign_pacing",
+                  "fields": [
+                    {
+                      "name": "campaign_id",
+                      "expression": "`campaign_id`"
+                    },
+                    {
+                      "name": "measure(spend_pct_of_budget)",
+                      "expression": "MEASURE(`spend_pct_of_budget`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Spend % of Budget by Campaign"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(spend_pct_of_budget)",
+                  "displayName": "spend_pct_of_budget",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 20,
+            "width": 4,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_cap_violations",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "cap_violations",
+                  "fields": [
+                    {
+                      "name": "campaign_id",
+                      "expression": "`campaign_id`"
+                    },
+                    {
+                      "name": "measure(violations)",
+                      "expression": "MEASURE(`violations`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Frequency-Cap Violations by Campaign"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(violations)",
+                  "displayName": "violations",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 20,
+            "width": 4,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_genre_violations",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "genre_violations",
+                  "fields": [
+                    {
+                      "name": "campaign_id",
+                      "expression": "`campaign_id`"
+                    },
+                    {
+                      "name": "measure(violations)",
+                      "expression": "MEASURE(`violations`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Genre-Targeting Violations by Campaign"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(violations)",
+                  "displayName": "violations",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "campaign_id",
+                  "displayName": "campaign_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 20,
+            "width": 4,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "table_campaign_pacing",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "campaign_pacing",
+                  "fields": [
+                    {
+                      "name": "campaign_id",
+                      "expression": "`campaign_id`"
+                    },
+                    {
+                      "name": "advertiser",
+                      "expression": "`advertiser`"
+                    },
+                    {
+                      "name": "measure(total_budget)",
+                      "expression": "MEASURE(`total_budget`)"
+                    },
+                    {
+                      "name": "measure(total_spent)",
+                      "expression": "MEASURE(`total_spent`)"
+                    },
+                    {
+                      "name": "measure(spend_pct_of_budget)",
+                      "expression": "MEASURE(`spend_pct_of_budget`)"
+                    },
+                    {
+                      "name": "measure(delivered_impressions)",
+                      "expression": "MEASURE(`delivered_impressions`)"
+                    },
+                    {
+                      "name": "measure(delivered_completions)",
+                      "expression": "MEASURE(`delivered_completions`)"
+                    },
+                    {
+                      "name": "measure(delivered_revenue)",
+                      "expression": "MEASURE(`delivered_revenue`)"
+                    },
+                    {
+                      "name": "measure(completion_rate)",
+                      "expression": "MEASURE(`completion_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Campaign Pacing & Budget Summary"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "campaign_id"
+                  },
+                  {
+                    "fieldName": "advertiser"
+                  },
+                  {
+                    "fieldName": "measure(total_budget)"
+                  },
+                  {
+                    "fieldName": "measure(total_spent)"
+                  },
+                  {
+                    "fieldName": "measure(spend_pct_of_budget)"
+                  },
+                  {
+                    "fieldName": "measure(delivered_impressions)"
+                  },
+                  {
+                    "fieldName": "measure(delivered_completions)"
+                  },
+                  {
+                    "fieldName": "measure(delivered_revenue)"
+                  },
+                  {
+                    "fieldName": "measure(completion_rate)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 28,
+            "width": 12,
+            "height": 10
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "global_filters",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "campaign_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f1ed4ef22814b9b413dffc427553e8/datasets/01f1ed4f75a11c00884b0f8fb4d21b0f_campaign_id",
+                "query": {
+                  "datasetName": "2dc4f8ce",
+                  "fields": [
+                    {
+                      "name": "campaign_id",
+                      "expression": "`campaign_id`"
+                    },
+                    {
+                      "name": "campaign_id_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Campaign"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "campaign_id",
+                    "queryName": "dashboards/01f1ed4ef22814b9b413dffc427553e8/datasets/01f1ed4f75a11c00884b0f8fb4d21b0f_campaign_id"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "date_range_filter",
+            "queries": [
+              {
+                "name": "dashboards/01f1ed4ef22814b9b413dffc427553e8/datasets/01f1ed4f75a11c00884b0f8fb4d21b0f_d",
+                "query": {
+                  "datasetName": "2dc4f8ce",
+                  "fields": [
+                    {
+                      "name": "d",
+                      "expression": "`d`"
+                    },
+                    {
+                      "name": "d_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Delivery Date"
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "d",
+                    "queryName": "dashboards/01f1ed4ef22814b9b413dffc427553e8/datasets/01f1ed4f75a11c00884b0f8fb4d21b0f_d"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
